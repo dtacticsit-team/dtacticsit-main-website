@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  /* DTactics IT Brand Identity Palette (logo-derived) */
+  --color-burgundy: #A10F48;
+  --color-burgundy-dark: #7E0B38;
+  --color-cyan: #159BCB;
+  --color-cyan-deep: #0E799F;
+  --color-orange: #F29A16;
+  --color-gold: #E6C51B;
+  --color-lime: #82B923;
+  --color-navy: #101A45;
+  --color-navy-deep: #0A1130;
+  --color-navy-soft: #18255C;
+  --color-surface-light: #F7F9FC;
+
+  /* Typography */
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --brand-burgundy: #A10F48;
+  --brand-cyan: #159BCB;
+  --brand-cyan-deep: #0E799F;
+  --brand-orange: #F29A16;
+  --brand-gold: #E6C51B;
+  --brand-lime: #82B923;
+  --brand-navy: #101A45;
+  --brand-gradient: linear-gradient(
+    90deg,
+    #A10F48 0%,
+    #F29A16 25%,
+    #E6C51B 50%,
+    #82B923 75%,
+    #159BCB 100%
+  );
+  color-scheme: dark light;
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+  overflow-x: clip;
+  background-color: #101A45;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #101A45;
+  color: #ffffff;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Smooth focus visibility for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #159BCB;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 9999;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #101A45;
+  color: #ffffff;
+  border: 2px solid #159BCB;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Custom cursor class for fine desktop pointers only */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor select {
+    cursor: pointer;
+  }
+}
+
+/* Subtle animated 5-colour brand gradient line */
+@keyframes brandSpectrumShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.brand-gradient-line {
+  background: linear-gradient(
+    90deg,
+    #A10F48,
+    #F29A16,
+    #E6C51B,
+    #82B923,
+    #159BCB,
+    #A10F48
+  );
+  background-size: 260% 100%;
+  animation: brandSpectrumShift 8s linear infinite;
+}
+
+.brand-gradient-text {
+  background: linear-gradient(
+    110deg,
+    #159BCB 0%,
+    #82B923 32%,
+    #E6C51B 58%,
+    #F29A16 78%,
+    #A10F48 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle animated mesh backdrop for light & dark surfaces */
+@keyframes ambientMeshFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.04);
+  }
+}
+
+.mesh-glow-dark {
+  background:
+    radial-gradient(45% 40% at 16% 22%, rgba(21, 155, 203, 0.16), transparent 70%),
+    radial-gradient(38% 36% at 84% 28%, rgba(161, 15, 72, 0.16), transparent 70%),
+    radial-gradient(34% 34% at 68% 82%, rgba(242, 154, 22, 0.11), transparent 72%),
+    radial-gradient(30% 28% at 24% 80%, rgba(130, 185, 35, 0.08), transparent 72%);
+  animation: ambientMeshFloat 18s ease-in-out infinite;
+}
+
+.mesh-glow-light {
+  background:
+    radial-gradient(42% 38% at 8% 15%, rgba(21, 155, 203, 0.065), transparent 70%),
+    radial-gradient(38% 36% at 92% 18%, rgba(161, 15, 72, 0.055), transparent 70%),
+    radial-gradient(36% 32% at 78% 88%, rgba(242, 154, 22, 0.05), transparent 70%),
+    radial-gradient(32% 30% at 18% 86%, rgba(130, 185, 35, 0.045), transparent 70%);
+}
+
+/* Glassmorphism dark card with subtle 5-colour border glow on hover */
+.glass-card-dark {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(16, 26, 69, 0.78) 0%,
+    rgba(10, 17, 48, 0.86) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 24px 60px -20px rgba(4, 9, 28, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.gradient-border-glow {
+  position: relative;
+}
+
+.gradient-border-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    130deg,
+    rgba(21, 155, 203, 0.65),
+    rgba(161, 15, 72, 0.65),
+    rgba(242, 154, 22, 0.55),
+    rgba(230, 197, 27, 0.45),
+    rgba(130, 185, 35, 0.55)
+  );
+  background-size: 240% 240%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.42;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  animation: brandSpectrumShift 10s linear infinite;
+}
+
+.gradient-border-glow:hover::before {
+  opacity: 0.95;
+}
+
+/* Ripple animation for magnetic buttons */
+@keyframes buttonRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.6);
+    opacity: 0;
+  }
+}
+
+.btn-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  animation: buttonRipple 0.65s ease-out forwards;
+}
+
+/* Container width rhythm */
+.container-editorial {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 3.5vw, 3rem);
+  padding-right: clamp(1.25rem, 3.5vw, 3rem);
+}
+
+/* Subtle horizontal scrollbar hiding for mobile snap carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-gradient-line,
+  .mesh-glow-dark,
+  .gradient-border-glow::before {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
