@@ -133,26 +133,36 @@ export const COMPANY_INFO = {
   )}`,
   metaTitle: "DTactics IT | Digital Transformation & IT Solutions",
   metaDescription:
-    "DTactics IT empowers businesses with scalable software, intelligent automation, cloud platforms, and AI-driven solutions. Offices in Chennai & Toronto.",
+    "DTactics IT empowers businesses with scalable software, intelligent automation, cloud platforms, and AI-driven solutions. Offices in Chennai, Toronto, and Paris.",
   ogTitle: "DTactics IT | Engineering Digital Excellence",
   ogDescription:
     "Global digital transformation partner delivering enterprise-grade IT solutions, cloud services, and AI innovation.",
   footerTagline:
-    "Engineering digital excellence for a smarter tomorrow. Your global technology partner for scalable, secure solutions.",
+    "DTactics IT empowers businesses with innovative technology, creative digital solutions, and smart software to build a better digital future.",
   offices: [
     {
-      name: "Chennai Office",
+      name: "Chennai, Tamil Nadu, India",
       shortLocation: "Chennai, India",
-      fullLocation: "Chennai, Tamil Nadu, India",
+      fullLocation: "",
+      email: "dinesh.s@dtacticsit.com",
       region: "India",
       accentHex: BRAND_COLORS.cyan,
     },
     {
-      name: "Toronto Office",
+      name: "Toronto, Ontario, Canada",
       shortLocation: "Toronto, Canada",
-      fullLocation: "Toronto, Ontario, Canada",
+      fullLocation: "",
+      email: "chakkaravarthi.s@dtacticsit.com",
       region: "North America",
       accentHex: BRAND_COLORS.orange,
+    },
+    {
+      name: "Paris, France",
+      shortLocation: "Paris, France",
+      fullLocation: "",
+      email: "Gladwin@dtacticsit.com",
+      region: "Europe",
+      accentHex: BRAND_COLORS.lime,
     },
   ],
 } as const;
@@ -196,7 +206,7 @@ export const ABOUT_CONTENT = {
   storyEyebrow: "Our Story",
   storyHeading: "From Vision to Global Impact",
   storyParagraphs: [
-    "Founded with a mission to bridge the gap between complex technology and business outcomes, DTactics IT has grown into a trusted partner for enterprises across industries. With offices in Chennai, India and Toronto, Canada, we combine deep technical expertise with strategic thinking to deliver solutions that drive real growth.",
+    "Founded with a mission to bridge the gap between complex technology and business outcomes, DTactics IT has grown into a trusted partner for enterprises across industries. With offices in Chennai, India; Toronto, Canada; and Paris, France, we combine deep technical expertise with strategic thinking to deliver solutions that drive real growth.",
     "Our team of engineers, designers, and strategists work collaboratively to craft digital ecosystems that are secure, scalable, and built for the long term. We don't just build software — we engineer competitive advantages.",
   ],
   ctaHeading: "Ready to Transform Your Business?",
@@ -206,7 +216,7 @@ export const ABOUT_CONTENT = {
 
 export const COMPANY_STATS: StatItem[] = [
   {
-    value: 2,
+    value: 3,
     suffix: "",
     label: "Global Locations",
     accentHex: BRAND_COLORS.orange,
@@ -398,7 +408,7 @@ export const SERVICES: ServiceItem[] = [
   {
     index: 7,
     slug: "agentic-ai",
-    title: "Agentic AI & AI Agents",
+    title: "AI Agents  &  Agentic AI ",
     desc: "Autonomous AI agents that reason, plan, collaborate, and execute complex business tasks.",
     headline: "Intelligent Agents That Take Action",
     problem:
@@ -593,7 +603,7 @@ export const PRODUCT_SOLUTIONS: ProductSolution[] = [
 export const WHY_CHOOSE_US: WhyChooseItem[] = [
   {
     title: "Global Delivery Model",
-    desc: "Seamless delivery from Chennai and Toronto with follow-the-sun support.",
+    desc: "Seamless delivery from Chennai, Toronto, and Paris with follow-the-sun support.",
     accentHex: BRAND_COLORS.cyan,
     iconName: "Globe2",
   },

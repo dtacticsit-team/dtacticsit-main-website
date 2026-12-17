@@ -114,7 +114,7 @@ export function AboutSection() {
                     <ArrowRight size={17} aria-hidden="true" />
                   </MagneticButton>
                   <span className="text-xs sm:text-sm font-medium text-[#101A45]/65">
-                    Chennai, India &amp; Toronto, Canada
+                    Chennai, India &middot; Toronto, Canada &middot; Paris, France
                   </span>
                 </div>
               </LineReveal>

@@ -97,7 +97,7 @@ export function HeroSection() {
           {/* Single crisp brand/location eyebrow */}
           <p className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#47C1EC] mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F29A16]" aria-hidden="true" />
-            Chennai &middot; Toronto &middot; Digital Transformation
+            Chennai &middot; Toronto &middot; Paris &middot; Digital Transformation
           </p>
 
           {/* LCP HTML H1 headline with word-by-word mask/blur reveal */}

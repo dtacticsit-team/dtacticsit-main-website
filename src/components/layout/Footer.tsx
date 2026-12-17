@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import logoImg from "@/assets/dtactics-logo.png";
+import { ArrowRight, MapPin } from "lucide-react";
 import { COMPANY_INFO, SERVICES } from "@/data/companyData";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const COMPANY_LINKS = [
   { label: "Home", path: "/" },
@@ -29,26 +29,11 @@ export function Footer() {
               aria-label="DTactics IT — Home"
               className="inline-flex items-center rounded-xl bg-white px-3 py-1.5 shadow-md transition-transform hover:scale-[1.02]"
             >
-              <img
-                src={logoImg}
-                alt="D'Tactics Information Technologies"
-                width={644}
-                height={228}
-                className="h-9 w-auto object-contain"
-              />
+              <BrandLogo compact />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">
               {COMPANY_INFO.footerTagline}
             </p>
-            <a
-              href={COMPANY_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/8 px-4 py-2 text-xs font-semibold text-white hover:bg-[#167A3B] hover:border-[#167A3B] transition-colors"
-            >
-              <MessageCircle size={15} aria-hidden="true" />
-              Chat on WhatsApp
-            </a>
           </div>
 
           {/* Services Column */}
@@ -112,26 +97,6 @@ export function Footer() {
                   <span>{office.shortLocation}</span>
                 </li>
               ))}
-              <li className="flex items-center gap-2.5">
-                <Mail size={16} className="shrink-0 text-[#47C1EC]" aria-hidden="true" />
-                <a
-                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(COMPANY_INFO.email)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="whitespace-nowrap hover:text-white transition-colors"
-                >
-                  {COMPANY_INFO.email}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone size={16} className="shrink-0 text-[#82B923]" aria-hidden="true" />
-                <a
-                  href={`tel:+${COMPANY_INFO.phoneRaw}`}
-                  className="hover:text-white transition-colors"
-                >
-                  {COMPANY_INFO.phoneDisplay}
-                </a>
-              </li>
             </ul>
           </div>
         </div>

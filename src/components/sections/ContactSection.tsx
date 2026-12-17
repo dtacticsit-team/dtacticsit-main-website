@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { COMPANY_INFO, PAGE_COPY } from "@/data/companyData";
@@ -212,26 +212,17 @@ export function ContactSection() {
                       <p className="mt-0.5 text-sm text-[#101A45]/75">
                         {office.fullLocation}
                       </p>
+                      <a
+                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(office.email)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-block text-sm font-medium text-[#0D789E] hover:underline"
+                      >
+                        {office.email}
+                      </a>
                     </div>
                   </div>
                 ))}
-
-                <div className="space-y-3 pt-2">
-                  <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    className="flex items-center gap-3 text-sm sm:text-base font-semibold text-[#101A45] hover:text-[#0D789E] transition-colors"
-                  >
-                    <Mail size={19} className="text-[#159BCB] shrink-0" aria-hidden="true" />
-                    {COMPANY_INFO.email}
-                  </a>
-                  <a
-                    href={`tel:+${COMPANY_INFO.phoneRaw}`}
-                    className="flex items-center gap-3 text-sm sm:text-base font-semibold text-[#101A45] hover:text-[#0D789E] transition-colors"
-                  >
-                    <Phone size={19} className="text-[#82B923] shrink-0" aria-hidden="true" />
-                    {COMPANY_INFO.phoneDisplay}
-                  </a>
-                </div>
 
                 <div className="pt-2">
                   <MagneticButton

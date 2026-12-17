@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import logoImg from "@/assets/dtactics-logo.png";
 import { SERVICES } from "@/data/companyData";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { CINEMATIC_EASE } from "@/animations/variants";
@@ -11,45 +11,27 @@ import { cn } from "@/utils/cn";
 
 export function Navbar() {
   const location = useLocation();
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const lastScrollY = useRef(0);
 
   const isServicesActive =
     location.pathname === "/services" || location.pathname.startsWith("/services/");
 
-  // Hide navbar on scroll down, reveal smoothly on scroll up
+  // Keep the fixed navbar visible while updating its scrolled appearance.
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 28);
-      if (mobileOpen || servicesOpen) {
-        setHidden(false);
-        lastScrollY.current = y;
-        return;
-      }
-      if (y > 140 && y > lastScrollY.current + 6) {
-        setHidden(true);
-      } else if (y < lastScrollY.current - 6 || y <= 80) {
-        setHidden(false);
-      }
-      lastScrollY.current = y;
+      setScrolled(window.scrollY > 28);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [mobileOpen, servicesOpen]);
+  }, []);
 
   // Close dropdowns on route change
   useEffect(() => {
-    setServicesOpen(false);
     setMobileOpen(false);
     setMobileServicesOpen(false);
-    setHidden(false);
   }, [location.pathname]);
 
   // Lock body scroll while mobile drawer is open
@@ -64,23 +46,16 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  // Close menus on outside click or Escape key
+  // Close the mobile navigation on Escape.
   useEffect(() => {
-    const onMouseDown = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setServicesOpen(false);
-      }
-    };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setServicesOpen(false);
         setMobileOpen(false);
+        setMobileServicesOpen(false);
       }
     };
-    document.addEventListener("mousedown", onMouseDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("mousedown", onMouseDown);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, []);
@@ -88,22 +63,19 @@ export function Navbar() {
   const navLinkClass = (active: boolean) =>
     cn(
       "relative py-1.5 text-sm font-medium tracking-[0.01em] transition-colors",
-      active ? "text-white" : "text-white/78 hover:text-white"
+      active ? "text-[#101A45]" : "text-[#101A45]/78 hover:text-[#A10F48]"
     );
 
   return (
     <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-[70] transition-transform duration-350 ease-out",
-        hidden ? "-translate-y-full" : "translate-y-0"
-      )}
+      className="fixed top-0 left-0 right-0 z-[70]"
     >
       <div
         className={cn(
           "mx-3 mt-3 rounded-2xl border transition-all duration-300 sm:mx-4 lg:mx-6",
           scrolled
-            ? "bg-[#18255C]/48 backdrop-blur-2xl border-white/20 shadow-[0_20px_50px_-24px_rgba(4,8,26,0.76),inset_0_1px_0_rgba(255,255,255,0.16)] py-2.5"
-            : "bg-white/[0.08] backdrop-blur-2xl border-white/18 shadow-[0_16px_42px_-22px_rgba(4,8,26,0.68),inset_0_1px_0_rgba(255,255,255,0.12)] py-3.5"
+            ? "bg-white/95 backdrop-blur-2xl border-[#101A45]/10 shadow-[0_20px_50px_-24px_rgba(4,8,26,0.24),inset_0_1px_0_rgba(255,255,255,0.8)] py-2.5"
+            : "bg-white/95 backdrop-blur-2xl border-[#101A45]/10 shadow-[0_16px_42px_-22px_rgba(4,8,26,0.2),inset_0_1px_0_rgba(255,255,255,0.8)] py-3.5"
         )}
       >
         <div className="container-editorial relative flex items-center justify-between gap-4">
@@ -111,15 +83,9 @@ export function Navbar() {
           <Link
             to="/"
             aria-label="DTactics IT — Home"
-            className="group inline-flex items-center rounded-xl bg-white px-2.5 py-1 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.4)] transition-transform duration-200 hover:scale-[1.02]"
+            className="group inline-flex items-center rounded-xl transition-transform duration-200 hover:scale-[1.02]"
           >
-            <img
-              src={logoImg}
-              alt="D'Tactics Information Technologies"
-              width={644}
-              height={228}
-              className="h-8 sm:h-9 w-auto object-contain select-none"
-            />
+            <BrandLogo compact />
           </Link>
 
           {/* Desktop Navigation */}
@@ -149,104 +115,16 @@ export function Navbar() {
               )}
             </Link>
 
-            {/* Services Mega Dropdown */}
-            <div
-              ref={dropdownRef}
-              className="relative"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
-            >
-              <button
-                type="button"
-                aria-expanded={servicesOpen}
-                aria-haspopup="menu"
-                onClick={() => setServicesOpen((prev) => !prev)}
-                className={cn(
-                  navLinkClass(isServicesActive),
-                  "inline-flex items-center gap-1"
-                )}
-              >
-                Services
-                <ChevronDown
-                  size={15}
-                  className={cn(
-                    "transition-transform duration-200",
-                    servicesOpen && "rotate-180 text-[#47C1EC]"
-                  )}
-                  aria-hidden="true"
+            <Link to="/services" className={navLinkClass(isServicesActive)}>
+              Services
+              {isServicesActive && (
+                <motion.span
+                  layoutId="nav-active-bar"
+                  className="absolute -bottom-0.5 left-0 right-0 h-[2px] rounded-full brand-gradient-line"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
-                {isServicesActive && (
-                  <motion.span
-                    layoutId="nav-active-bar"
-                    className="absolute -bottom-0.5 left-0 right-0 h-[2px] rounded-full brand-gradient-line"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                )}
-              </button>
-
-              <AnimatePresence>
-                {servicesOpen && (
-                  <motion.div
-                    role="menu"
-                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    transition={{ duration: 0.2, ease: CINEMATIC_EASE }}
-                    className="absolute left-1/2 top-full -translate-x-1/2 pt-3 w-[560px] max-w-[92vw]"
-                  >
-                    <div className="rounded-2xl bg-white text-[#101A45] border border-[#101A45]/10 shadow-[0_28px_70px_-16px_rgba(10,17,48,0.48)] overflow-hidden">
-                      <div className="h-[3px] w-full brand-gradient-line" />
-                      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#101A45]/8 bg-[#F7F9FC]">
-                        <div>
-                          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A10F48]">
-                            Our Services
-                          </p>
-                          <p className="text-xs text-[#101A45]/70 mt-0.5">
-                            End-to-end digital solutions across 10 core disciplines
-                          </p>
-                        </div>
-                        <Link
-                          to="/services"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D789E] hover:text-[#A10F48] transition-colors"
-                        >
-                          View All
-                          <ArrowRight size={13} aria-hidden="true" />
-                        </Link>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-1 p-2.5">
-                        {SERVICES.map((service) => (
-                          <Link
-                            key={service.slug}
-                            role="menuitem"
-                            to={`/services/${service.slug}`}
-                            className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#F7F9FC]"
-                          >
-                            <span
-                              className={cn(
-                                "mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-105",
-                                service.accentHex === "#E6C51B" ? "text-[#101A45]" : "text-white"
-                              )}
-                              style={{ backgroundColor: service.accentHex }}
-                            >
-                              <BrandIcon name={service.iconName} size={15} />
-                            </span>
-                            <span className="min-w-0">
-                              <span className="block text-sm font-semibold text-[#101A45] group-hover:text-[#A10F48] transition-colors leading-snug">
-                                {service.title}
-                              </span>
-                              <span className="block text-xs text-[#101A45]/60 line-clamp-1 mt-0.5">
-                                {service.headline}
-                              </span>
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+              )}
+            </Link>
 
             <Link to="/contact" className={navLinkClass(location.pathname === "/contact")}>
               Contact
@@ -276,7 +154,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white hover:bg-white/20 transition-colors"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#101A45]/15 bg-[#101A45]/5 text-[#101A45] transition-colors hover:bg-[#101A45]/10"
           >
             {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -317,27 +195,35 @@ export function Navbar() {
                 About
               </Link>
               <div>
-                <button
-                  type="button"
-                  aria-expanded={mobileServicesOpen}
-                  onClick={() => setMobileServicesOpen((prev) => !prev)}
-                  className={cn(
-                    "w-full flex items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition-colors",
-                    isServicesActive
-                      ? "bg-white/12 text-white"
-                      : "text-white/80 hover:bg-white/8 hover:text-white"
-                  )}
-                >
-                  <span>Services</span>
-                  <ChevronDown
-                    size={18}
+                <div className="flex items-center gap-1">
+                  <Link
+                    to="/services"
                     className={cn(
-                      "transition-transform duration-200",
-                      mobileServicesOpen && "rotate-180 text-[#47C1EC]"
+                      "flex-1 rounded-xl px-4 py-3 text-base font-semibold transition-colors",
+                      isServicesActive
+                        ? "bg-white/12 text-white"
+                        : "text-white/80 hover:bg-white/8 hover:text-white"
                     )}
-                    aria-hidden="true"
-                  />
-                </button>
+                  >
+                    Services
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label={mobileServicesOpen ? "Collapse service links" : "Expand service links"}
+                    aria-expanded={mobileServicesOpen}
+                    onClick={() => setMobileServicesOpen((prev) => !prev)}
+                    className="inline-flex h-12 w-12 items-center justify-center rounded-xl text-white/80 transition-colors hover:bg-white/8 hover:text-white"
+                  >
+                    <ChevronDown
+                      size={18}
+                      className={cn(
+                        "transition-transform duration-200",
+                        mobileServicesOpen && "rotate-180 text-[#47C1EC]"
+                      )}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
 
                 <AnimatePresence initial={false}>
                   {mobileServicesOpen && (

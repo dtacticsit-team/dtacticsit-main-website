@@ -360,15 +360,6 @@ export function ContactForm({ defaultService = "", className }: ContactFormProps
           <Send size={17} aria-hidden="true" />
           Send Message
         </MagneticButton>
-        <p className="text-xs text-[#101A45]/65">
-          Direct email:{" "}
-          <a
-            href={`mailto:${COMPANY_INFO.email}`}
-            className="font-semibold text-[#0D789E] hover:text-[#A10F48] transition-colors"
-          >
-            {COMPANY_INFO.email}
-          </a>
-        </p>
       </div>
     </form>
   );

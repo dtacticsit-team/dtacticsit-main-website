@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { PRIVACY_POLICY } from "@/data/companyData";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { setScenePreset } from "@/three/sceneState";
+import { BackButton } from "@/components/ui/BackButton";
 
 export default function PrivacyPage() {
   usePageMeta({
@@ -25,6 +26,7 @@ export default function PrivacyPage() {
     <div className="relative z-10">
       <section className="relative pt-32 pb-16 bg-[#101A45]/75">
         <div className="container-editorial max-w-3xl">
+          <BackButton />
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#47C1EC] mb-3">
             Legal
           </p>

@@ -689,7 +689,7 @@ function buildShield(count: number): Float32Array {
   return arr;
 }
 
-// Service 8: Agentic AI & AI Agents — connected autonomous-agent network
+// Service 8: AI Agents  &  Agentic AI  — connected autonomous-agent network
 function buildAgentNetwork(count: number): Float32Array {
   const rng = createRng(1008);
   const arr = new Float32Array(count * 3);

@@ -165,7 +165,7 @@ export function TechnologySection() {
             className="font-display text-3xl sm:text-5xl font-extrabold text-white leading-tight tracking-[-0.02em]"
           />
           <p className="mt-4 text-sm sm:text-base text-white/76 leading-relaxed">
-            Connected across our Chennai and Toronto delivery hubs, powering every
+            Connected across our Chennai, Toronto, and Paris delivery hubs, powering every
             software, cloud, DevOps, QA, marketing, and AI solution we engineer.
           </p>
         </div>
@@ -195,6 +195,10 @@ export function TechnologySection() {
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-[#F29A16]" />
                 Toronto, Canada
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#82B923]" />
+                Paris, France
               </span>
             </div>
 

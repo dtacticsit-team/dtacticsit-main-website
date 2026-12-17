@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle } from "lucide-react";
 import { COMPANY_INFO, PAGE_COPY } from "@/data/companyData";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { setScenePreset } from "@/three/sceneState";
@@ -125,26 +125,17 @@ export default function ContactPage() {
                       {office.name}
                     </h3>
                     <p className="mt-1 text-sm text-[#101A45]/78">{office.fullLocation}</p>
+                    <a
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(office.email)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-block text-sm font-medium text-[#0D789E] hover:underline"
+                    >
+                      {office.email}
+                    </a>
                   </div>
                 </div>
               ))}
-
-              <div className="rounded-2xl border border-[#101A45]/10 bg-[#F7F9FC] p-6 space-y-4">
-                <a
-                  href={`mailto:${COMPANY_INFO.email}`}
-                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-[#101A45] hover:text-[#0D789E] transition-colors"
-                >
-                  <Mail size={19} className="text-[#159BCB] shrink-0" aria-hidden="true" />
-                  {COMPANY_INFO.email}
-                </a>
-                <a
-                  href={`tel:+${COMPANY_INFO.phoneRaw}`}
-                  className="flex items-center gap-3 text-sm sm:text-base font-semibold text-[#101A45] hover:text-[#0D789E] transition-colors"
-                >
-                  <Phone size={19} className="text-[#82B923] shrink-0" aria-hidden="true" />
-                  {COMPANY_INFO.phoneDisplay}
-                </a>
-              </div>
 
               <div className="pt-1">
                 <MagneticButton

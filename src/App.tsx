@@ -105,7 +105,7 @@ export function App() {
         {/* Single persistent fixed WebGL Digital Brain canvas (lazy-loaded after first paint) */}
         <CanvasBackdrop capabilities={capabilities} />
 
-        {/* Sticky glass navbar (hides on scroll down, shows on scroll up) */}
+        {/* Fixed glass navbar stays visible while scrolling */}
         <Navbar />
 
         <main id="main-content" className="relative z-10 min-h-screen">

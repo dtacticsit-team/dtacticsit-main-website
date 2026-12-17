@@ -230,7 +230,7 @@ export default function AboutPage() {
                 Global Presence
               </p>
               <h2 className="font-display text-3xl font-extrabold text-[#A10F48] mb-8">
-                Two Continents, One Team
+                Three Continents, One Team
               </h2>
               <div className="space-y-4">
                 {COMPANY_INFO.offices.map((office) => (
