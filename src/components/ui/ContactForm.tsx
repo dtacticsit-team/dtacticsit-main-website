@@ -17,7 +17,6 @@ interface FormErrors {
   name?: string;
   email?: string;
   phone?: string;
-  message?: string;
 }
 
 const INITIAL_FORM: FormState = {
@@ -58,9 +57,6 @@ export function ContactForm({ defaultService = "", className }: ContactFormProps
     if (values.phone.trim() && !/^[+\d\s()-]{7,20}$/.test(values.phone.trim())) {
       next.phone = "Please enter a valid phone number.";
     }
-    if (!values.message.trim() || values.message.trim().length < 10) {
-      next.message = "Please include a brief message (at least 10 characters).";
-    }
     return next;
   };
 
@@ -81,9 +77,7 @@ export function ContactForm({ defaultService = "", className }: ContactFormProps
       data.phone ? `Phone: ${data.phone}` : null,
       data.company ? `Company: ${data.company}` : null,
       data.service ? `Service of Interest: ${data.service}` : null,
-      "",
-      "Message:",
-      data.message,
+      ...(data.message.trim() ? ["", "Message:", data.message] : []),
     ]
       .filter(Boolean)
       .join("\n");
@@ -91,9 +85,13 @@ export function ContactForm({ defaultService = "", className }: ContactFormProps
   };
 
   const buildWhatsAppHref = (data: FormState) => {
-    const text = `Hello DTactics IT, my name is ${data.name}${
-      data.company ? ` (${data.company})` : ""
-    }.${data.service ? ` I am interested in ${data.service}.` : ""} ${data.message}`;
+    const text = [
+      `Hello DTactics IT, my name is ${data.name}${data.company ? ` (${data.company})` : ""}.`,
+      data.service ? `I am interested in ${data.service}.` : null,
+      data.message.trim() ? `Message: ${data.message}` : null,
+    ]
+      .filter(Boolean)
+      .join(" ");
     return `https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent(text)}`;
   };
 
@@ -329,30 +327,18 @@ export function ContactForm({ defaultService = "", className }: ContactFormProps
           htmlFor={`${uid}-message`}
           className="block text-sm font-semibold text-[#101A45] mb-1.5"
         >
-          Message <span className="text-[#A10F48]" aria-hidden="true">*</span>
+          Message <span className="font-normal text-[#101A45]/55">(Optional)</span>
         </label>
         <textarea
           id={`${uid}-message`}
           name="message"
           rows={4}
-          required
           maxLength={1000}
           placeholder="Tell us about your project goals, timeline, and requirements..."
           value={form.message}
           onChange={(e) => handleChange("message", e.target.value)}
-          aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? `${uid}-message-err` : undefined}
-          className={cn(
-            inputBase,
-            "resize-y min-h-[112px]",
-            errors.message ? "border-[#A10F48] bg-[#A10F48]/[0.03]" : "border-[#101A45]/15"
-          )}
+          className={cn(inputBase, "resize-y min-h-[112px] border-[#101A45]/15")}
         />
-        {errors.message && (
-          <p id={`${uid}-message-err`} className="mt-1.5 text-xs font-medium text-[#A10F48]">
-            {errors.message}
-          </p>
-        )}
       </div>
 
       <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

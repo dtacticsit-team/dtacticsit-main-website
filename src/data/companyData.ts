@@ -124,7 +124,7 @@ export const COMPANY_INFO = {
   name: "DTactics IT",
   fullName: "D'Tactics Information Technologies",
   domain: "https://dtacticsit.com",
-  email: "sales@dtacticsit.com",
+  email: "dinesh.s@dtacticsit.com",
   phoneRaw: "919940071971",
   phoneDisplay: "+91 99400 71971",
   whatsappMessage: "Hello DTactics IT, I would like to discuss my project.",
@@ -842,7 +842,7 @@ export const PRIVACY_POLICY: { updated: string; sections: LegalSection[] } = {
     },
     {
       heading: "5. Contact",
-      body: "For questions about this policy, contact us at sales@dtacticsit.com.",
+      body: "For questions about this policy, contact us at dinesh.s@dtacticsit.com.",
     },
   ],
 };
@@ -868,7 +868,7 @@ export const TERMS_AND_CONDITIONS: { updated: string; sections: LegalSection[] }
     },
     {
       heading: "5. Contact",
-      body: "For questions about these terms, contact us at sales@dtacticsit.com.",
+      body: "For questions about these terms, contact us at dinesh.s@dtacticsit.com.",
     },
   ],
 };
